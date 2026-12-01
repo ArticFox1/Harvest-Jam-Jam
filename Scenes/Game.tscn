@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://w57vkj7bdd7v" path="res://Harvest-Jam-Jam/Scripts/CameraScript.gd" id="4_c34yj"]
 [ext_resource type="Texture2D" uid="uid://dyppwlaublo75" path="res://Harvest-Jam-Jam/Assets/TitleScreen.png" id="5_keihp"]
 [ext_resource type="Script" uid="uid://cqd3pi1cayc1c" path="res://Harvest-Jam-Jam/Scripts/CreditsHide.gd" id="6_p6tnp"]
+[ext_resource type="Script" uid="uid://sltytejrulp6" path="res://Harvest-Jam-Jam/Scripts/MobileJoystick.gd" id="7_5vsyb"]
+[ext_resource type="Script" uid="uid://c7dvbywthieh2" path="res://Harvest-Jam-Jam/Scripts/MobileButtonJump.gd" id="7_jpntu"]
 
 [node name="Game" type="Node2D" unique_id=141473979]
 script = ExtResource("1_6fjee")
@@ -25,6 +27,36 @@ offset_right = 160.0
 offset_bottom = 90.0
 texture = ExtResource("5_keihp")
 script = ExtResource("6_p6tnp")
+
+[node name="Mobile Conrol" type="Control" parent="Camera2D" unique_id=1003791393]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Camera2D/Mobile Conrol" unique_id=1508098455]
+layout_mode = 0
+offset_left = -105.0
+offset_top = 20.0
+offset_right = -65.0
+offset_bottom = 60.0
+joystick_mode = 1
+action_left = &"MoveLeft"
+action_right = &"MoveRight"
+action_up = &""
+action_down = &""
+script = ExtResource("7_5vsyb")
+
+[node name="Button" type="Button" parent="Camera2D/Mobile Conrol" unique_id=1990375223]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 14.0
+offset_right = 102.0
+offset_bottom = 81.0
+toggle_mode = true
+action_mode = 0
+keep_pressed_outside = true
+script = ExtResource("7_jpntu")
 
 [node name="Fade" type="CanvasModulate" parent="." unique_id=1788724137]
 

@@ -5,6 +5,14 @@ const DeadBody: PackedScene = preload("res://Harvest-Jam-Jam/Scenes/LevelEffects
 @onready var Camera: Camera2D = get_node("Camera2D")
 @onready var LevelContainer: Node2D = get_node("Level")
 @onready var BodyContainer: Node2D = get_node("DeadBodies")
+@onready var IsMobile: bool = (
+	OS.has_feature("android") or 
+	OS.has_feature("ios") or 
+	OS.has_feature("ios") or 
+	OS.has_feature("mobile") or 
+	OS.has_feature("web_android") or 
+	OS.has_feature("web_ios")
+	)
 
 var Levels := {
 	&"Level1": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level1.tscn") as PackedScene,
