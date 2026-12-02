@@ -8,7 +8,6 @@ const DeadBody: PackedScene = preload("res://Harvest-Jam-Jam/Scenes/LevelEffects
 @onready var IsMobile: bool = (
 	OS.has_feature("android") or 
 	OS.has_feature("ios") or 
-	OS.has_feature("ios") or 
 	OS.has_feature("mobile") or 
 	OS.has_feature("web_android") or 
 	OS.has_feature("web_ios")
