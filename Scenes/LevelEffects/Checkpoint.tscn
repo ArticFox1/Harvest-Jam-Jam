@@ -56,7 +56,7 @@ size = Vector2(16, 16)
 
 [node name="Checkpoint" type="AnimatedSprite2D" unique_id=161412802]
 sprite_frames = SubResource("SpriteFrames_142tq")
-animation = &"Unbroken"
+animation = &"Broken"
 script = ExtResource("8_kuc86")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1864145598]

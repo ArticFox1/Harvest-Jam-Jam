@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var NextLevel: StringName = "Level 1"
+@export var NextLevel: StringName = "Level1"
 
 signal EndReached
 
