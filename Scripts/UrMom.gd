@@ -141,7 +141,7 @@ func _physics_process(dt: float) -> void:
 	elif direction:
 		Animator.flip_h = (direction-1)*-0.5
 		Animator.play("Walking")
-		WalkSound.volume_db = lerpf(-50,-10,clampf(absf(velocity.x)/Speed,0,1))
+		WalkSound.volume_db = lerpf(-50,-25,clampf(absf(velocity.x)/Speed,0,1))
 	else:
 		Animator.play("Idle")
 		WalkSound.volume_db = -50

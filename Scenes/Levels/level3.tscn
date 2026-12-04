@@ -58,7 +58,7 @@ TargetFocus = 65.0
 [node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("5_olvey")]
 position = Vector2(1153, -83)
 scale = Vector2(1.28, 2)
-NextLevel = &"Level5"
+NextLevel = &"Level4"
 
 [node name="Checkpoint" parent="." unique_id=161412802 instance=ExtResource("6_4ye4h")]
 position = Vector2(496, -40)
