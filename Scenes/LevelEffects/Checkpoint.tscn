@@ -26,9 +26,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("5_rra10")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_v0x61")
 }],
 "loop": 0,
 "name": &"Braking",
@@ -56,7 +53,7 @@ size = Vector2(16, 16)
 
 [node name="Checkpoint" type="AnimatedSprite2D" unique_id=161412802]
 sprite_frames = SubResource("SpriteFrames_142tq")
-animation = &"Broken"
+animation = &"Braking"
 script = ExtResource("8_kuc86")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1864145598]

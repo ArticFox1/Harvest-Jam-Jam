@@ -1,13 +1,14 @@
 extends CharacterBody2D
 
 @onready var Animator: AnimatedSprite2D = $Animator
-@onready var LandSound: AudioStream = $Land
-@onready var WalkSound: AudioStream = $Walk
-@onready var JumpSound: AudioStream = $Jump
-@onready var RespawnSound: AudioStream = $Jump
-@onready var DeathSound: AudioStream = $Death
-@onready var Death1Sound: AudioStream = $Death1
-@onready var Background: AudioStream = $Background
+@onready var LandSound: AudioStreamPlayer = $Land
+@onready var WalkSound: AudioStreamPlayer = $Walk
+@onready var JumpSound: AudioStreamPlayer = $Jump
+@onready var RespawnSound: AudioStreamPlayer = $Jump
+@onready var DeathSound: AudioStreamPlayer = $Death
+@onready var Death1Sound: AudioStreamPlayer = $Death1
+@onready var Death2Sound: AudioStreamPlayer = $Death2
+@onready var Background: AudioStreamPlayer = $Background
 
 const Speed: float = 90
 const GroundedAcceleration: float = 1000
@@ -32,6 +33,7 @@ var RespawnPoint: Vector2 = Vector2.ZERO
 
 signal Died
 signal Restart
+signal Undo
 
 func _ready() -> void:
 	WalkSound.finished.connect(WalkSoundFinished)
@@ -52,13 +54,12 @@ func Die() -> void:
 	Died.emit()
 	global_position = RespawnPoint
 	if randf() < 0.5:
-		DeathSound.pitch_scale = randfn(1,0.1)
-		DeathSound.play()
+		Death2Sound.pitch_scale = randfn(1,0.1)
+		Death2Sound.play()
 	else:
 		Death1Sound.pitch_scale = randfn(1,0.1)
 		Death1Sound.play()
 	RespawnSound.play()
-	
 
 func HurtboxTriggered(_body: Node2D) -> void:
 	Die()
@@ -71,10 +72,13 @@ func BackgroundSoundFinished() -> void:
 
 func _physics_process(dt: float) -> void:
 	
-	if Input.is_action_just_pressed("RestartLevel"):
+	if Input.is_action_just_pressed(&"Undo"):
+		Undo.emit()
+	
+	if Input.is_action_just_pressed(&"RestartLevel"):
 		Restart.emit()
 	
-	if Input.is_action_just_pressed("SelfDestruct"):
+	if Input.is_action_just_pressed(&"SelfDestruct"):
 		Die()
 	
 	# Add the gravity.
@@ -137,6 +141,7 @@ func _physics_process(dt: float) -> void:
 	elif direction:
 		Animator.flip_h = (direction-1)*-0.5
 		Animator.play("Walking")
-		
+		WalkSound.volume_db = lerpf(-50,-25,clampf(absf(velocity.x)/Speed,0,1))
 	else:
 		Animator.play("Idle")
+		WalkSound.volume_db = -50
