@@ -19,6 +19,8 @@ var Levels := {
 	&"Level3": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level3.tscn") as PackedScene,
 	&"Level4": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level4.tscn") as PackedScene,
 	&"Level5": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level5.tscn") as PackedScene,
+	&"Level6": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level6.tscn") as PackedScene,
+	&"Level7": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level7.tscn") as PackedScene,
 	&"LevelEnd": preload("res://Harvest-Jam-Jam/Scenes/Levels/LevelEnd.tscn") as PackedScene,
 }
 
@@ -121,4 +123,4 @@ func SetupLevel(Name: StringName) -> void:
 func _ready() -> void:
 	Player.Died.connect(DeathSignal)
 	Player.Restart.connect(RestartSignal)
-	SetupLevel(&"Level4")
+	SetupLevel(&"Level1")
