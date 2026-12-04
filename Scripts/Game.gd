@@ -19,6 +19,8 @@ var Levels := {
 	&"Level3": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level3.tscn") as PackedScene,
 	&"Level4": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level4.tscn") as PackedScene,
 	&"Level5": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level5.tscn") as PackedScene,
+	&"Level6": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level6.tscn") as PackedScene,
+	&"Level7": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level7.tscn") as PackedScene,
 	&"LevelEnd": preload("res://Harvest-Jam-Jam/Scenes/Levels/LevelEnd.tscn") as PackedScene,
 }
 
@@ -34,7 +36,10 @@ func QueueFreeChildren(Parent: Node) -> void:
 		i.queue_free()
 
 func ExitLevel(Next: StringName) -> void:
+	Player.CanMove = false
+	await get_tree().create_timer(0.5).timeout
 	SetupLevel(Next)
+	Player.CanMove = true
 
 func DeathSignal() -> void:
 	var New = DeadBody.instantiate()
@@ -137,4 +142,4 @@ func _ready() -> void:
 	Player.Died.connect(DeathSignal)
 	Player.Restart.connect(RestartSignal)
 	Player.Undo.connect(UndoSignal)
-	SetupLevel(&"Level4")
+	SetupLevel(&"Level6")
