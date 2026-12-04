@@ -36,7 +36,10 @@ func QueueFreeChildren(Parent: Node) -> void:
 		i.queue_free()
 
 func ExitLevel(Next: StringName) -> void:
+	Player.CanMove = false
+	await get_tree().create_timer(0.5).timeout
 	SetupLevel(Next)
+	Player.CanMove = true
 
 func DeathSignal() -> void:
 	var New = DeadBody.instantiate()
