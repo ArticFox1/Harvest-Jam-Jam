@@ -142,4 +142,4 @@ func _ready() -> void:
 	Player.Died.connect(DeathSignal)
 	Player.Restart.connect(RestartSignal)
 	Player.Undo.connect(UndoSignal)
-	SetupLevel(&"Level6")
+	SetupLevel(&"Level1")
