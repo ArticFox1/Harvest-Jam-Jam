@@ -28,7 +28,7 @@ func FocusTargets(In: Vector2) -> Vector2:
 			continue
 		if not i.Collider.get_overlapping_bodies().has(Player):
 			continue
-		Num += (i.global_position - In) * i.Weight
+		Num += (i.Target - In) * i.Weight
 		Dem += 1
 	if Dem == 0:
 		return In
