@@ -43,8 +43,8 @@ position = Vector2(7, 0)
 position = Vector2(248, -88)
 
 [node name="CameraBorder" parent="." unique_id=780415585 instance=ExtResource("4_c0isd")]
-position = Vector2(360, 36)
-HalfSize = Vector2(200, 4)
+position = Vector2(397, 36)
+HalfSize = Vector2(160, 4)
 
 [node name="CameraBorder2" parent="." unique_id=945345915 instance=ExtResource("4_c0isd")]
 position = Vector2(612, -183)
@@ -53,3 +53,4 @@ HalfSize = Vector2(4, 200)
 [node name="CameraTarget" parent="." unique_id=1910514611 instance=ExtResource("5_adf8p")]
 position = Vector2(286, -70)
 scale = Vector2(15.365, 7.36)
+TargetFocus = 50.0

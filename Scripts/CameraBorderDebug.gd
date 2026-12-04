@@ -1,4 +1,4 @@
-#@tool
+@tool
 extends "res://Harvest-Jam-Jam/Scripts/Area.gd"
 
 func _ready() -> void:
