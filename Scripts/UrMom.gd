@@ -29,6 +29,9 @@ var JumpHoldTimer: float = 0
 var IsJumpInput: bool = false
 var SaveJumpVelocity: float = 0
 
+var CanMove: bool = true
+var Dead: bool = false
+
 var RespawnPoint: Vector2 = Vector2.ZERO
 
 signal Died
@@ -51,14 +54,20 @@ func Jump(JumpForce: float) -> void:
 	JumpSound.play()
 
 func Die() -> void:
-	Died.emit()
-	global_position = RespawnPoint
+	CanMove = false
+	Dead = true
+	Animator.play("Explode")
 	if randf() < 0.5:
 		Death2Sound.pitch_scale = randfn(1,0.1)
 		Death2Sound.play()
 	else:
 		Death1Sound.pitch_scale = randfn(1,0.1)
 		Death1Sound.play()
+	await get_tree().create_timer(0.65).timeout
+	Died.emit()
+	CanMove = true
+	Dead = false
+	global_position = RespawnPoint
 	RespawnSound.play()
 
 func HurtboxTriggered(_body: Node2D) -> void:
@@ -71,7 +80,6 @@ func BackgroundSoundFinished() -> void:
 	Background.play()
 
 func _physics_process(dt: float) -> void:
-	
 	if Input.is_action_just_pressed(&"Undo"):
 		Undo.emit()
 	
@@ -120,6 +128,8 @@ func _physics_process(dt: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("MoveLeft", "MoveRight")
+	if not CanMove:
+		direction = 0
 	var Acceleration = GroundedAcceleration
 	if is_on_floor():
 		if absf(velocity.x) > Speed:
@@ -134,6 +144,8 @@ func _physics_process(dt: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, Acceleration * dt)
 	
+	if Dead:
+		return
 	move_and_slide()
 	
 	if velocity.y < 0:
@@ -141,7 +153,7 @@ func _physics_process(dt: float) -> void:
 	elif direction:
 		Animator.flip_h = (direction-1)*-0.5
 		Animator.play("Walking")
-		WalkSound.volume_db = lerpf(-50,-25,clampf(absf(velocity.x)/Speed,0,1))
+		WalkSound.volume_db = lerpf(-50,-20,clampf(absf(velocity.x)/Speed,0,1))
 	else:
 		Animator.play("Idle")
 		WalkSound.volume_db = -50

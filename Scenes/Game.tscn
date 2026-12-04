@@ -29,6 +29,7 @@ texture = ExtResource("5_keihp")
 script = ExtResource("6_p6tnp")
 
 [node name="MobileControl" type="Control" parent="Camera2D" unique_id=1003791393]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

@@ -24,9 +24,8 @@ script = ExtResource("1_dcn4y")
 
 [node name="Animator" type="AnimatedSprite2D" parent="PlayerCharacter" unique_id=1246692877]
 sprite_frames = ExtResource("2_fwuqr")
-animation = &"Walking"
-frame = 3
-frame_progress = 0.3472173
+animation = &"Explode"
+frame_progress = 0.21169062
 
 [node name="Hitbox" type="CollisionShape2D" parent="PlayerCharacter" unique_id=252369109]
 shape = SubResource("RectangleShape2D_kpjcp")

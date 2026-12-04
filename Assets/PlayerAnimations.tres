@@ -1,16 +1,23 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://c87itghqoyelc"]
 
 [ext_resource type="Texture2D" uid="uid://c2q7vp4681mib" path="res://Harvest-Jam-Jam/Assets/Animations/Haven Jam Robit Exploded.png" id="1_ej847"]
+[ext_resource type="Texture2D" uid="uid://cwfm28ejtjhre" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0001.png" id="2_5s0cc"]
 [ext_resource type="Texture2D" uid="uid://408yhj062fir" path="res://Harvest-Jam-Jam/Assets/Animations/Idle/Haven Jam Robit Sprite Sheet.png_0001.png" id="2_ts7rr"]
 [ext_resource type="Texture2D" uid="uid://cjujlph3t08c2" path="res://Harvest-Jam-Jam/Assets/Animations/Idle/Haven Jam Robit Sprite Sheet.png_0002.png" id="3_5ww6t"]
+[ext_resource type="Texture2D" uid="uid://cmaugicxx6k7r" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0002.png" id="3_fpfkw"]
 [ext_resource type="Texture2D" uid="uid://d08euuoqu1jws" path="res://Harvest-Jam-Jam/Assets/Animations/Idle/Haven Jam Robit Sprite Sheet.png_0003.png" id="4_67wei"]
+[ext_resource type="Texture2D" uid="uid://606uuhmwwfmb" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0003.png" id="4_pudcs"]
 [ext_resource type="Texture2D" uid="uid://csvjwulj03lrg" path="res://Harvest-Jam-Jam/Assets/Animations/Idle/Haven Jam Robit Sprite Sheet.png_0004.png" id="5_coq16"]
+[ext_resource type="Texture2D" uid="uid://duoak0alniv1u" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0004.png" id="5_fgmlg"]
+[ext_resource type="Texture2D" uid="uid://dqeo4cqyhygeb" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0005.png" id="6_amhwe"]
 [ext_resource type="Texture2D" uid="uid://ckt0ndtjk4702" path="res://Harvest-Jam-Jam/Assets/Animations/Jumping/Haven Jam Robit Sprite Sheet Jumping_0001.png" id="6_coq16"]
 [ext_resource type="Texture2D" uid="uid://bwvd7fo5cm031" path="res://Harvest-Jam-Jam/Assets/Animations/Walking/Haven Jam Robit Sprite Sheet Walking.png_0001.png" id="6_ma56d"]
 [ext_resource type="Texture2D" uid="uid://conv7i0j3ie34" path="res://Harvest-Jam-Jam/Assets/Animations/Walking/Haven Jam Robit Sprite Sheet Walking.png_0002.png" id="7_dqu08"]
+[ext_resource type="Texture2D" uid="uid://b4bobsg0tqdrm" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0006.png" id="7_i2iej"]
 [ext_resource type="Texture2D" uid="uid://b0t1o4kosjg82" path="res://Harvest-Jam-Jam/Assets/Animations/Jumping/Haven Jam Robit Sprite Sheet Jumping_0002.png" id="7_ma56d"]
 [ext_resource type="Texture2D" uid="uid://cq7fj2mw8mm0h" path="res://Harvest-Jam-Jam/Assets/Animations/Jumping/Haven Jam Robit Sprite Sheet Jumping_0003.png" id="8_dqu08"]
 [ext_resource type="Texture2D" uid="uid://b45s7mpatva5h" path="res://Harvest-Jam-Jam/Assets/Animations/Walking/Haven Jam Robit Sprite Sheet Walking.png_0003.png" id="8_q8h2c"]
+[ext_resource type="Texture2D" uid="uid://cx1tbegrdessi" path="res://Harvest-Jam-Jam/Assets/Animations/Explosion/ExplosionAnimation_0007.png" id="8_tq0hl"]
 [ext_resource type="Texture2D" uid="uid://n6kcc1bdk7xh" path="res://Harvest-Jam-Jam/Assets/Animations/Walking/Haven Jam Robit Sprite Sheet Walking.png_0004.png" id="9_ijoat"]
 
 [resource]
@@ -22,6 +29,32 @@ animations = [{
 "loop": 1,
 "name": &"Dead",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5s0cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fpfkw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pudcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fgmlg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_amhwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i2iej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tq0hl")
+}],
+"loop": 0,
+"name": &"Explode",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
