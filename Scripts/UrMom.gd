@@ -1,13 +1,13 @@
 extends CharacterBody2D
 
-@onready var Animator = $Animator
-@onready var LandSound = $Land
-@onready var WalkSound = $Walk
-@onready var JumpSound = $Jump
-@onready var RespawnSound = $Jump
-@onready var DeathSound = $Death
-@onready var Death1Sound = $Death1
-@onready var Background = $Background
+@onready var Animator: AnimatedSprite2D = $Animator
+@onready var LandSound: AudioStream = $Land
+@onready var WalkSound: AudioStream = $Walk
+@onready var JumpSound: AudioStream = $Jump
+@onready var RespawnSound: AudioStream = $Jump
+@onready var DeathSound: AudioStream = $Death
+@onready var Death1Sound: AudioStream = $Death1
+@onready var Background: AudioStream = $Background
 
 const Speed: float = 90
 const GroundedAcceleration: float = 1000
@@ -137,5 +137,6 @@ func _physics_process(dt: float) -> void:
 	elif direction:
 		Animator.flip_h = (direction-1)*-0.5
 		Animator.play("Walking")
+		
 	else:
 		Animator.play("Idle")
