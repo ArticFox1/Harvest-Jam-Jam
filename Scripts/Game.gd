@@ -46,6 +46,8 @@ func DeathSignal() -> void:
 		NewSave.CheckPoints.append_array(LastSave.CheckPoints)
 		NewSave.Dead = LastSave.Dead
 		NewSave.Dead.append(New.name.validate_node_name())
+		NewSave.DeadPosition = LastSave.DeadPosition
+		NewSave.DeadPosition.append(New.global_position)
 		NewSave.Respawn = Player.RespawnPoint
 	else:
 		NewSave.Dead.append(New.name)
@@ -60,6 +62,12 @@ func RestartSignal() -> void:
 		Player.RespawnPoint = get_node("Level/"+LevelName+"/PlayerSpawn").global_position
 	Player.global_position = Player.RespawnPoint
 
+func UndoSignal() -> void:
+	if UndoSaves.size() < 2:
+		return
+	UndoSaves.pop_back()
+	ReadSaveState(UndoSaves.back())
+
 func CheckpointSignal(Checkpoint:AnimatedSprite2D,NewPosition:Vector2) -> void:
 	Player.RespawnPoint = NewPosition
 	var LastSave = UndoSaves.back()
@@ -68,6 +76,7 @@ func CheckpointSignal(Checkpoint:AnimatedSprite2D,NewPosition:Vector2) -> void:
 		NewSave.CheckPoints = LastSave.CheckPoints
 		NewSave.CheckPoints.append(Checkpoint.name)
 		NewSave.Dead.append_array(LastSave.Dead)
+		NewSave.DeadPosition.append_array(LastSave.DeadPosition)
 		NewSave.Respawn = Player.RespawnPoint
 	else:
 		NewSave.CheckPoints.append(Checkpoint.name)
@@ -77,13 +86,19 @@ func CheckpointSignal(Checkpoint:AnimatedSprite2D,NewPosition:Vector2) -> void:
 		Checkpoint.flip_h = true
 
 func ReadSaveState(Save: SaveState) -> void:
-	QueueFreeChildren(BodyContainer)
-	await get_tree().create_timer(0).timeout
-	Player.RespawnPoint = Save.Respawn or Vector2.ZERO
+	if not Save:
+		return
+	for Body in BodyContainer.get_children():
+		Body.free()
+	Player.RespawnPoint = Save.Respawn
+	Player.global_position = Player.RespawnPoint
+	var i: int = 0
 	for BodyName in Save.Dead:
 		var New = DeadBody.instantiate()
 		BodyContainer.call_deferred(&"add_child",New)
 		New.name = BodyName
+		New.global_position = Save.DeadPosition[i]
+		i += 1
 	for Checkpoint in get_tree().get_nodes_in_group(&"Checkpoints"):
 		Checkpoint.play(&"Unbroken")
 		if Checkpoint.name.validate_node_name() == Save.name:
@@ -121,4 +136,5 @@ func SetupLevel(Name: StringName) -> void:
 func _ready() -> void:
 	Player.Died.connect(DeathSignal)
 	Player.Restart.connect(RestartSignal)
+	Player.Undo.connect(UndoSignal)
 	SetupLevel(&"Level4")
