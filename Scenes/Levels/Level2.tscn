@@ -433,6 +433,10 @@ texture = ExtResource("3_hyh5x")
 1:5/0 = 0
 2:5/0 = 0
 3:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_2nfa4"]
 physics_layer_0/collision_layer = 1

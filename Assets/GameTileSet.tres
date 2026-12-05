@@ -33,6 +33,10 @@ texture = ExtResource("1_yklxr")
 3:4/0 = 0
 2:4/0 = 0
 1:4/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
 
 [resource]
 physics_layer_0/collision_layer = 1

@@ -4,10 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dw3q2mb5s1w2u" path="res://Harvest-Jam-Jam/Scenes/Player.tscn" id="1_oxhst"]
 [ext_resource type="PackedScene" uid="uid://doa2qr2217kab" path="res://Harvest-Jam-Jam/Scenes/Level.tscn" id="2_e3n2n"]
 [ext_resource type="Script" uid="uid://w57vkj7bdd7v" path="res://Harvest-Jam-Jam/Scripts/CameraScript.gd" id="4_c34yj"]
-[ext_resource type="Texture2D" uid="uid://dyppwlaublo75" path="res://Harvest-Jam-Jam/Assets/TitleScreen.png" id="5_keihp"]
+[ext_resource type="Texture2D" uid="uid://8gdqc5gqkbph" path="res://Harvest-Jam-Jam/Assets/Reboot_Logo_With_Characters.png" id="5_bc6ji"]
 [ext_resource type="Script" uid="uid://cqd3pi1cayc1c" path="res://Harvest-Jam-Jam/Scripts/CreditsHide.gd" id="6_p6tnp"]
 [ext_resource type="Script" uid="uid://sltytejrulp6" path="res://Harvest-Jam-Jam/Scripts/MobileJoystick.gd" id="7_5vsyb"]
 [ext_resource type="Script" uid="uid://c7dvbywthieh2" path="res://Harvest-Jam-Jam/Scripts/MobileButtonJump.gd" id="7_jpntu"]
+[ext_resource type="Texture2D" uid="uid://ceqfrb8k5afjm" path="res://Harvest-Jam-Jam/Assets/Reboot Logo.png" id="9_c8yvl"]
+[ext_resource type="Texture2D" uid="uid://cx10tm4w2cw46" path="res://Harvest-Jam-Jam/Assets/RebootPlayButton.png" id="10_bc6ji"]
+[ext_resource type="Texture2D" uid="uid://21y3yen83327" path="res://Harvest-Jam-Jam/Assets/RebootLevelSelect.png" id="11_mxchk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c8yvl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mxchk"]
 
 [node name="Game" type="Node2D" unique_id=141473979]
 script = ExtResource("1_6fjee")
@@ -25,7 +32,7 @@ offset_left = -160.0
 offset_top = -90.0
 offset_right = 160.0
 offset_bottom = 90.0
-texture = ExtResource("5_keihp")
+texture = ExtResource("5_bc6ji")
 script = ExtResource("6_p6tnp")
 
 [node name="MobileControl" type="Control" parent="Camera2D" unique_id=1003791393]
@@ -63,6 +70,58 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/MainMenu" unique_id=1861440067]
+layout_mode = 0
+offset_left = -64.0
+offset_top = -60.0
+offset_right = 64.0
+offset_bottom = -28.0
+texture = ExtResource("9_c8yvl")
+
+[node name="Container" type="Container" parent="Camera2D/MainMenu" unique_id=704271771]
+layout_mode = 1
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+
+[node name="Button" type="Button" parent="Camera2D/MainMenu" unique_id=2102035416]
+layout_mode = 0
+offset_left = -37.0
+offset_top = -8.0
+offset_right = 35.0
+offset_bottom = 32.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c8yvl")
+icon = ExtResource("10_bc6ji")
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="Camera2D/MainMenu" unique_id=1781924069]
+layout_mode = 0
+offset_left = -37.0
+offset_top = 32.0
+offset_right = 35.0
+offset_bottom = 72.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mxchk")
+icon = ExtResource("11_mxchk")
+icon_alignment = 1
+
+[node name="Button3" type="Button" parent="Camera2D/MainMenu" unique_id=1220341394]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_right = 73.0
+offset_bottom = 31.0
+text = "Settings"
+
+[node name="Button4" type="Button" parent="Camera2D/MainMenu" unique_id=152641750]
+visible = false
+layout_mode = 0
+offset_left = 33.0
+offset_top = 37.0
+offset_right = 96.0
+offset_bottom = 68.0
+text = "Credits"
 
 [node name="Fade" type="CanvasModulate" parent="." unique_id=1788724137]
 
