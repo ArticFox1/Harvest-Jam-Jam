@@ -30,6 +30,7 @@ var LevelName: StringName
 
 signal SetupStart
 signal SetupEnd
+signal GameStart
 
 func QueueFreeChildren(Parent: Node) -> void:
 	for i in Parent.get_children():
@@ -142,4 +143,3 @@ func _ready() -> void:
 	Player.Died.connect(DeathSignal)
 	Player.Restart.connect(RestartSignal)
 	Player.Undo.connect(UndoSignal)
-	SetupLevel(&"Level1")

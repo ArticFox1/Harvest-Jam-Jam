@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dbuacj11w2n32"]
+[gd_scene format=4 uid="uid://dbuacj11w2n32"]
 
 [ext_resource type="Script" uid="uid://de3ilhk8ecjd2" path="res://Harvest-Jam-Jam/Scripts/Game.gd" id="1_6fjee"]
 [ext_resource type="PackedScene" uid="uid://dw3q2mb5s1w2u" path="res://Harvest-Jam-Jam/Scenes/Player.tscn" id="1_oxhst"]
@@ -9,10 +9,58 @@
 [ext_resource type="Script" uid="uid://sltytejrulp6" path="res://Harvest-Jam-Jam/Scripts/MobileJoystick.gd" id="7_5vsyb"]
 [ext_resource type="Script" uid="uid://c7dvbywthieh2" path="res://Harvest-Jam-Jam/Scripts/MobileButtonJump.gd" id="7_jpntu"]
 [ext_resource type="Texture2D" uid="uid://ceqfrb8k5afjm" path="res://Harvest-Jam-Jam/Assets/Reboot Logo.png" id="9_c8yvl"]
+[ext_resource type="Script" uid="uid://ed8vvnqg5j8h" path="res://Harvest-Jam-Jam/Scripts/MainMenuScript.gd" id="9_lq6ha"]
+[ext_resource type="TileSet" uid="uid://bng27bapvx87j" path="res://Harvest-Jam-Jam/Assets/GameTileSet.tres" id="9_xqmm8"]
 [ext_resource type="Texture2D" uid="uid://cx10tm4w2cw46" path="res://Harvest-Jam-Jam/Assets/RebootPlayButton.png" id="10_bc6ji"]
+[ext_resource type="Texture2D" uid="uid://4qxd7pc4llat" path="res://Harvest-Jam-Jam/Assets/Robot Tilemap.png" id="11_g8ubw"]
 [ext_resource type="Texture2D" uid="uid://21y3yen83327" path="res://Harvest-Jam-Jam/Assets/RebootLevelSelect.png" id="11_mxchk"]
+[ext_resource type="Script" uid="uid://p243u3x1wlal" path="res://Harvest-Jam-Jam/Scripts/PlayButton.gd" id="11_qpix3"]
+[ext_resource type="AudioStream" uid="uid://bk2vrunoq3rwl" path="res://Harvest-Jam-Jam/Assets/Sounds/GuiSelect.mp3" id="12_ser7s"]
+[ext_resource type="Script" uid="uid://blop2dq605fmo" path="res://Harvest-Jam-Jam/Scripts/LevelsButton.gd" id="14_m6ds6"]
+[ext_resource type="PackedScene" uid="uid://dd16o0p5d5m3y" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/Checkpoint.tscn" id="16_37fxk"]
+[ext_resource type="PackedScene" uid="uid://cu51xio5l1xyn" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/DeadPlayer.tscn" id="17_brbfo"]
+[ext_resource type="SpriteFrames" uid="uid://c87itghqoyelc" path="res://Harvest-Jam-Jam/Assets/PlayerAnimations.tres" id="18_lq6ha"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5283a"]
+texture = ExtResource("11_g8ubw")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/animation_columns = 3
+0:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6fw85"]
+sources/4 = SubResource("TileSetAtlasSource_5283a")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c8yvl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f15u5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ys64v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mxchk"]
 
@@ -70,6 +118,15 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("9_lq6ha")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Camera2D/MainMenu" unique_id=1380789593]
+tile_map_data = PackedByteArray("AAD8/wQABAAAAAIAAAD9/wQABAABAAIAAAD+/wQABAAAAAIAAAD//wQABAABAAIAAAAAAAQABAAAAAIAAAABAAQABAABAAIAAAACAAQABAAAAAIAAAADAAUABAABAAEAAAAEAAUABAAAAAEAAAAFAAUABAABAAEAAAAGAAUABAAAAAEAAAAHAAUABAABAAEAAAACAAYABAAAAAIAAAACAAUABAAAAAEAAAADAAYABAABAAIAAAAEAAYABAAAAAIAAAAFAAYABAABAAIAAAAGAAYABAAAAAIAAAAHAAYABAABAAIAAAAJAAIABAABAAIAAAAJAAMABAABAAEAAAAJAAQABAABAAIAAAAJAAUABAABAAEAAAAIAAYABAAAAAIAAAAJAAYABAABAAIAAAAIAAUABAAAAAEAAAAKAAIABAAAAAIAAAABAAUABAABAAEAAAABAAYABAABAAIAAAD8/wUABAAAAAEAAAD8/wYABAAAAAIAAAD9/wUABAABAAEAAAD9/wYABAABAAIAAAD+/wUABAAAAAEAAAD+/wYABAAAAAIAAAD//wUABAABAAEAAAD//wYABAABAAIAAAAAAAUABAAAAAEAAAAAAAYABAAAAAIAAAAKAAMABAAAAAEAAAAKAAQABAAAAAIAAAAKAAUABAAAAAEAAAAKAAYABAAAAAIAAAADAP7/BAABAAIAAAAEAP7/BAAAAAIAAAADAP//BAABAAEAAAAEAP//BAAAAAEAAAD8////BAAAAAEAAAD9////BAABAAEAAAD7////BAABAAEAAAD7/wIABAABAAIAAAD6/wIABAAAAAIAAAD5/wIABAABAAIAAAD4/wIABAAAAAIAAAD7/wMABAABAAEAAAD7/wQABAABAAIAAAD3/wIABAABAAIAAAD3/wMABAABAAEAAAD3/wQABAABAAIAAAD4/wMABAAAAAEAAAD4/wQABAAAAAIAAAD4/wUABAAAAAEAAAD3/wUABAABAAEAAAD2//3/BAAAAAEAAAD2//7/BAAAAAIAAAD3//3/BAABAAEAAAD3//7/BAABAAIAAAD2////BAAAAAEAAAD2/wAABAAAAAIAAAD3////BAABAAEAAAD3/wAABAABAAIAAAD2/wEABAAAAAEAAAD2/wIABAAAAAIAAAD3/wEABAABAAEAAAD2/wMABAAAAAEAAAD2/wQABAAAAAIAAAD2/wUABAAAAAEAAAD2/wYABAAAAAIAAAD3/wYABAABAAIAAAD4//3/BAAAAAEAAAD4//7/BAAAAAIAAAD5//3/BAABAAEAAAD5//7/BAABAAIAAAD4////BAAAAAEAAAD4/wAABAAAAAIAAAD5////BAABAAEAAAD5/wAABAABAAIAAAD4/wEABAAAAAEAAAD5/wEABAABAAEAAAD5/wMABAABAAEAAAD5/wQABAABAAIAAAD4/wYABAAAAAIAAAD5/wUABAABAAEAAAD5/wYABAABAAIAAAD6//3/BAAAAAEAAAD6//7/BAAAAAIAAAD7//3/BAABAAEAAAD7//7/BAABAAIAAAD6////BAAAAAEAAAD6/wAABAAAAAIAAAD7/wAABAABAAIAAAD6/wEABAAAAAEAAAD7/wEABAABAAEAAAD6/wMABAAAAAEAAAD6/wQABAAAAAIAAAD6/wUABAAAAAEAAAD6/wYABAAAAAIAAAD7/wUABAABAAEAAAD7/wYABAABAAIAAAD8//3/BAAAAAEAAAD8//7/BAAAAAIAAAD9//3/BAABAAEAAAD9//7/BAABAAIAAAD8/wAABAAAAAIAAAD9/wAABAABAAIAAAD8/wEABAAAAAEAAAD8/wIABAAAAAIAAAD9/wEABAABAAEAAAD9/wIABAABAAIAAAD8/wMABAAAAAEAAAD9/wMABAABAAEAAAD+//3/BAAAAAEAAAD+//7/BAAAAAIAAAD///3/BAABAAEAAAD///7/BAABAAIAAAD+////BAAAAAEAAAD+/wAABAAAAAIAAAD/////BAABAAEAAAD//wAABAABAAIAAAD+/wEABAAAAAEAAAD+/wIABAAAAAIAAAD//wEABAABAAEAAAD//wIABAABAAIAAAD+/wMABAAAAAEAAAD//wMABAABAAEAAAAAAP3/BAAAAAEAAAAAAP7/BAAAAAIAAAABAP3/BAABAAEAAAABAP7/BAABAAIAAAAAAP//BAAAAAEAAAAAAAAABAAAAAIAAAABAP//BAABAAEAAAABAAAABAABAAIAAAAAAAEABAAAAAEAAAAAAAIABAAAAAIAAAABAAEABAABAAEAAAABAAIABAABAAIAAAAAAAMABAAAAAEAAAABAAMABAABAAEAAAACAP3/BAAAAAEAAAACAP7/BAAAAAIAAAADAP3/BAABAAEAAAACAP//BAAAAAEAAAACAAAABAAAAAIAAAADAAAABAABAAIAAAACAAEABAAAAAEAAAACAAIABAAAAAIAAAADAAEABAABAAEAAAADAAIABAABAAIAAAACAAMABAAAAAEAAAADAAMABAABAAEAAAADAAQABAABAAIAAAAEAP3/BAAAAAEAAAAFAP3/BAABAAEAAAAFAP7/BAABAAIAAAAEAAAABAAAAAIAAAAFAP//BAABAAEAAAAFAAAABAABAAIAAAAEAAEABAAAAAEAAAAEAAIABAAAAAIAAAAFAAEABAABAAEAAAAFAAIABAABAAIAAAAEAAMABAAAAAEAAAAEAAQABAAAAAIAAAAFAAMABAABAAEAAAAFAAQABAABAAIAAAAGAP3/BAAAAAEAAAAGAP7/BAAAAAIAAAAHAP3/BAABAAEAAAAHAP7/BAABAAIAAAAGAP//BAAAAAEAAAAGAAAABAAAAAIAAAAHAP//BAABAAEAAAAHAAAABAABAAIAAAAGAAEABAAAAAEAAAAGAAIABAAAAAIAAAAHAAEABAABAAEAAAAHAAIABAABAAIAAAAGAAMABAAAAAEAAAAGAAQABAAAAAIAAAAHAAMABAABAAEAAAAHAAQABAABAAIAAAAIAP3/BAAAAAEAAAAIAP7/BAAAAAIAAAAJAP3/BAABAAEAAAAJAP7/BAABAAIAAAAIAP//BAAAAAEAAAAIAAAABAAAAAIAAAAJAP//BAABAAEAAAAJAAAABAABAAIAAAAIAAEABAAAAAEAAAAIAAIABAAAAAIAAAAJAAEABAABAAEAAAAIAAMABAAAAAEAAAAIAAQABAAAAAIAAAAKAP3/BAAAAAEAAAAKAP7/BAAAAAIAAAALAP3/BAABAAEAAAALAP7/BAABAAIAAAAKAP//BAAAAAEAAAAKAAAABAAAAAIAAAALAP//BAABAAEAAAALAAAABAABAAIAAAAKAAEABAAAAAEAAAALAAEABAABAAEAAAALAAIABAABAAIAAAALAAMABAABAAEAAAALAAQABAABAAIAAAALAAUABAABAAEAAAALAAYABAABAAIAAAD2//v/BAAAAAEAAAD2//z/BAAAAAIAAAD3//v/BAABAAEAAAD3//z/BAABAAIAAAD4//v/BAAAAAEAAAD4//z/BAAAAAIAAAD5//v/BAABAAEAAAD5//z/BAABAAIAAAD6//v/BAAAAAEAAAD6//z/BAAAAAIAAAD7//v/BAABAAEAAAD7//z/BAABAAIAAAD8//v/BAAAAAEAAAD8//z/BAAAAAIAAAD9//v/BAABAAEAAAD9//z/BAABAAIAAAD+//v/BAAAAAEAAAD+//z/BAAAAAIAAAD///v/BAABAAEAAAD///z/BAABAAIAAAAAAPv/BAAAAAEAAAAAAPz/BAAAAAIAAAABAPv/BAABAAEAAAABAPz/BAABAAIAAAACAPv/BAAAAAEAAAACAPz/BAAAAAIAAAADAPv/BAABAAEAAAADAPz/BAABAAIAAAAEAPv/BAAAAAEAAAAEAPz/BAAAAAIAAAAFAPv/BAABAAEAAAAFAPz/BAABAAIAAAAGAPv/BAAAAAEAAAAGAPz/BAAAAAIAAAAHAPv/BAABAAEAAAAHAPz/BAABAAIAAAAIAPv/BAAAAAEAAAAIAPz/BAAAAAIAAAAJAPv/BAABAAEAAAAJAPz/BAABAAIAAAAKAPv/BAAAAAEAAAAKAPz/BAAAAAIAAAALAPv/BAABAAEAAAALAPz/BAABAAIAAAD2//n/BAAAAAEAAAD2//r/BAAAAAIAAAD3//n/BAABAAEAAAD3//r/BAABAAIAAAD4//n/BAAAAAEAAAD4//r/BAAAAAIAAAD5//n/BAABAAEAAAD5//r/BAABAAIAAAD6//n/BAAAAAEAAAD6//r/BAAAAAIAAAD7//n/BAABAAEAAAD7//r/BAABAAIAAAD8//n/BAAAAAEAAAD8//r/BAAAAAIAAAD9//n/BAABAAEAAAD9//r/BAABAAIAAAD+//n/BAAAAAEAAAD+//r/BAAAAAIAAAD///n/BAABAAEAAAD///r/BAABAAIAAAAAAPn/BAAAAAEAAAAAAPr/BAAAAAIAAAABAPn/BAABAAEAAAABAPr/BAABAAIAAAACAPn/BAAAAAEAAAACAPr/BAAAAAIAAAADAPn/BAABAAEAAAADAPr/BAABAAIAAAAEAPn/BAAAAAEAAAAEAPr/BAAAAAIAAAAFAPn/BAABAAEAAAAFAPr/BAABAAIAAAAGAPn/BAAAAAEAAAAGAPr/BAAAAAIAAAAHAPn/BAABAAEAAAAHAPr/BAABAAIAAAAIAPn/BAAAAAEAAAAIAPr/BAAAAAIAAAAJAPn/BAABAAEAAAAJAPr/BAABAAIAAAAKAPn/BAAAAAEAAAAKAPr/BAAAAAIAAAALAPn/BAABAAEAAAALAPr/BAABAAIAAAA=")
+tile_set = ExtResource("9_xqmm8")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Camera2D/MainMenu" unique_id=239780950]
+tile_map_data = PackedByteArray("AAD8/wQABAAAAAAAAAD9/wQABAAAAAAAAAD+/wQABAAAAAAAAAD//wQABAAAAAAAAAAAAAQABAAAAAAAAAABAAQABAAAAAAAAAACAAQABAAAAAAAAAADAAUABAABAAMAAAAEAAUABAABAAMAAAAFAAUABAABAAMAAAAGAAUABAABAAMAAAAHAAUABAABAAMAAAACAAUABAAAAAAAAAAJAAIABAAAAAAAAAAJAAMABAAAAAAAAAAJAAQABAAAAAAAAAAJAAUABAAAAAAAAAAIAAUABAABAAMAAAAKAAIABAAAAAAAAAABAAUABAABAAAAAAD8/wUABAABAAAAAAD9/wUABAABAAAAAAD+/wUABAABAAAAAAD//wUABAABAAAAAAAAAAUABAABAAAAAAAKAAMABAABAAAAAAAKAAQABAABAAAAAAAKAAUABAABAAAAAAADAP7/BAAAAAAAAAAEAP7/BAAAAAAAAAADAP//BAAAAAMAADAEAP//BAAAAAMAADD8////BAAAAAAAAAD9////BAAAAAMAAFD7////BAAAAAMAAGD7/wIABAAAAAAAAAD6/wIABAAAAAAAAAD5/wIABAAAAAAAAAD4/wIABAAAAAAAAAD7/wMABAAAAAAAAAD7/wQABAAAAAAAAAD3/wIABAAAAAMAAGD3/wMABAAAAAMAAGD3/wQABAAAAAMAAGD4/wMABAAAAAAAAAD4/wQABAAAAAAAAAD4/wUABAAAAAAAAAD3/wUABAAAAAMAAGD5/wMABAABAAAAAAD5/wQABAABAAAAAAD5/wUABAABAAAAAAD6/wMABAABAAAAAAD6/wQABAABAAAAAAD6/wUABAABAAAAAAD7/wUABAABAAAAAAA=")
+tile_set = SubResource("TileSet_6fw85")
 
 [node name="TextureRect" type="TextureRect" parent="Camera2D/MainMenu" unique_id=1861440067]
 layout_mode = 0
@@ -79,49 +136,55 @@ offset_right = 64.0
 offset_bottom = -28.0
 texture = ExtResource("9_c8yvl")
 
-[node name="Container" type="Container" parent="Camera2D/MainMenu" unique_id=704271771]
-layout_mode = 1
-offset_left = -160.0
-offset_top = -90.0
-offset_right = 160.0
-offset_bottom = 90.0
-
-[node name="Button" type="Button" parent="Camera2D/MainMenu" unique_id=2102035416]
+[node name="Play" type="Button" parent="Camera2D/MainMenu" unique_id=2102035416]
 layout_mode = 0
 offset_left = -37.0
 offset_top = -8.0
 offset_right = 35.0
 offset_bottom = 32.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_c8yvl")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_f15u5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ys64v")
 icon = ExtResource("10_bc6ji")
 icon_alignment = 1
+script = ExtResource("11_qpix3")
 
-[node name="Button2" type="Button" parent="Camera2D/MainMenu" unique_id=1781924069]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera2D/MainMenu/Play" unique_id=2127957546]
+stream = ExtResource("12_ser7s")
+
+[node name="Level Select" type="Button" parent="Camera2D/MainMenu" unique_id=1781924069]
 layout_mode = 0
 offset_left = -37.0
 offset_top = 32.0
 offset_right = 35.0
 offset_bottom = 72.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mxchk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_f15u5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ys64v")
 icon = ExtResource("11_mxchk")
 icon_alignment = 1
+script = ExtResource("14_m6ds6")
 
-[node name="Button3" type="Button" parent="Camera2D/MainMenu" unique_id=1220341394]
-visible = false
-layout_mode = 0
-offset_left = 3.0
-offset_right = 73.0
-offset_bottom = 31.0
-text = "Settings"
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera2D/MainMenu/Level Select" unique_id=1672338264]
+stream = ExtResource("12_ser7s")
 
-[node name="Button4" type="Button" parent="Camera2D/MainMenu" unique_id=152641750]
-visible = false
-layout_mode = 0
-offset_left = 33.0
-offset_top = 37.0
-offset_right = 96.0
-offset_bottom = 68.0
-text = "Credits"
+[node name="Checkpoint" parent="Camera2D/MainMenu" unique_id=161412802 instance=ExtResource("16_37fxk")]
+position = Vector2(-104, 24)
+animation = &"Broken"
+
+[node name="DeadPlayer" parent="Camera2D/MainMenu" unique_id=2026784183 instance=ExtResource("17_brbfo")]
+position = Vector2(-87, 16)
+
+[node name="DeadPlayer2" parent="Camera2D/MainMenu" unique_id=899233920 instance=ExtResource("17_brbfo")]
+position = Vector2(40, 0)
+
+[node name="DeadPlayer3" parent="Camera2D/MainMenu" unique_id=2120973185 instance=ExtResource("17_brbfo")]
+position = Vector2(101, 67)
+
+[node name="Animator2" type="AnimatedSprite2D" parent="Camera2D/MainMenu/DeadPlayer3" unique_id=1107385155]
+position = Vector2(24, -48)
+sprite_frames = ExtResource("18_lq6ha")
+animation = &"Jumping"
 
 [node name="Fade" type="CanvasModulate" parent="." unique_id=1788724137]
 
