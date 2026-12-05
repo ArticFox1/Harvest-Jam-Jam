@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var Animator: AnimatedSprite2D = $Animator
 @onready var LandSound: AudioStreamPlayer = $Land
+
 @onready var WalkSound: AudioStreamPlayer = $Walk
 @onready var JumpSound: AudioStreamPlayer = $Jump
 @onready var RespawnSound: AudioStreamPlayer = $Jump
@@ -50,6 +51,7 @@ func Jump(JumpForce: float) -> void:
 	velocity.x += signf(velocity.x) * JumpBoost
 	SaveJumpVelocity = velocity.y
 	IsJumpInput = true
+	JumpSound.volume_db = -10
 	JumpSound.pitch_scale = randfn(1,0.1)
 	JumpSound.play()
 
@@ -58,9 +60,11 @@ func Die() -> void:
 	Dead = true
 	Animator.play("Explode")
 	if randf() < 0.5:
+		Death2Sound.volume_db = -5
 		Death2Sound.pitch_scale = randfn(1,0.1)
 		Death2Sound.play()
 	else:
+		Death1Sound.volume_db = -5
 		Death1Sound.pitch_scale = randfn(1,0.1)
 		Death1Sound.play()
 	await get_tree().create_timer(0.65).timeout
@@ -104,6 +108,7 @@ func _physics_process(dt: float) -> void:
 	JumpHoldTimer = move_toward(JumpHoldTimer,0,dt)
 	if Grounded:
 		if GroundTimer > 0:
+			LandSound.volume_db = -5
 			LandSound.play()
 		GroundTimer = 0
 	else:
