@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var Animator: AnimatedSprite2D = $Animator
+@onready var GameManager: Node2D = $"../.."
 @onready var LandSound: AudioStreamPlayer = $Land
 @onready var WalkSound: AudioStreamPlayer = $Walk
 @onready var JumpSound: AudioStreamPlayer = $Jump
@@ -41,6 +42,7 @@ signal Undo
 func _ready() -> void:
 	WalkSound.finished.connect(WalkSoundFinished)
 	Background.finished.connect(BackgroundSoundFinished)
+	GameManager.GameStart.connect(func (): CanMove = true)
 
 func Jump(JumpForce: float) -> void:
 	BufferTimer = 0

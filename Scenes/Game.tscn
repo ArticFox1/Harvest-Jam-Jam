@@ -136,13 +136,6 @@ offset_right = 64.0
 offset_bottom = -28.0
 texture = ExtResource("9_c8yvl")
 
-[node name="Container" type="Container" parent="Camera2D/MainMenu" unique_id=704271771]
-layout_mode = 1
-offset_left = -160.0
-offset_top = -90.0
-offset_right = 160.0
-offset_bottom = 90.0
-
 [node name="Play" type="Button" parent="Camera2D/MainMenu" unique_id=2102035416]
 layout_mode = 0
 offset_left = -37.0
