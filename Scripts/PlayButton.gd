@@ -17,6 +17,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var New: bool = is_hovered()
 	if Last != New and New:
-		SelectSound.pitch_scale = randf_range(0.9,1.1)
+		SelectSound.pitch_scale = randf_range(0.75,1.25)
 		SelectSound.play()
 	Last = New

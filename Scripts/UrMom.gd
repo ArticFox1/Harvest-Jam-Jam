@@ -58,6 +58,8 @@ func Jump(JumpForce: float) -> void:
 	JumpSound.play()
 
 func Die() -> void:
+	if Dead:
+		return
 	CanMove = false
 	Dead = true
 	Animator.play("Explode")

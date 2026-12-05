@@ -153,6 +153,7 @@ script = ExtResource("11_qpix3")
 stream = ExtResource("12_ser7s")
 
 [node name="Level Select" type="Button" parent="Camera2D/MainMenu" unique_id=1781924069]
+visible = false
 layout_mode = 0
 offset_left = -37.0
 offset_top = 32.0
