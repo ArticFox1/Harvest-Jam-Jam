@@ -29,7 +29,7 @@ var JumpHoldTimer: float = 0
 var IsJumpInput: bool = false
 var SaveJumpVelocity: float = 0
 
-var CanMove: bool = true
+var CanMove: bool = false
 var Dead: bool = false
 
 var RespawnPoint: Vector2 = Vector2.ZERO
