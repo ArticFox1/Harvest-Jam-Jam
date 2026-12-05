@@ -26,7 +26,7 @@ position = Vector2(808, -104)
 
 [node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("4_ntqbl")]
 position = Vector2(2350, -70)
-NextLevel = &"LevelEnd"
+NextLevel = &"Level6"
 
 [node name="First Lava Jump Focus" parent="." unique_id=1910514611 instance=ExtResource("5_l0cqp")]
 position = Vector2(395, -80)

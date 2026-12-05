@@ -2,6 +2,8 @@
 
 [ext_resource type="TileSet" uid="uid://bng27bapvx87j" path="res://Harvest-Jam-Jam/Assets/GameTileSet.tres" id="1_e2h4k"]
 [ext_resource type="PackedScene" uid="uid://dd16o0p5d5m3y" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/Checkpoint.tscn" id="2_ynb2l"]
+[ext_resource type="PackedScene" uid="uid://dpeyqmmx23d8" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/LevelExit.tscn" id="3_i5e6k"]
+[ext_resource type="PackedScene" uid="uid://d4kh61stk1ykb" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/PlayerSpawn.tscn" id="4_7vyh7"]
 
 [node name="Level8" type="Node2D" unique_id=1803548824]
 
@@ -41,3 +43,10 @@ position = Vector2(-424, -408)
 
 [node name="Checkpoint12" parent="." unique_id=1783807235 instance=ExtResource("2_ynb2l")]
 position = Vector2(-664, -248)
+
+[node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("3_i5e6k")]
+position = Vector2(-654, -979)
+NextLevel = &"LevelEnd"
+
+[node name="PlayerSpawn" parent="." unique_id=837734868 instance=ExtResource("4_7vyh7")]
+position = Vector2(-5, 0)

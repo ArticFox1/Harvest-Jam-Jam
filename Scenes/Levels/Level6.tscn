@@ -29,10 +29,6 @@ animation = &"Unbroken"
 [node name="Checkpoint2" parent="." unique_id=1506444333 instance=ExtResource("2_xc3pu")]
 position = Vector2(888, 696)
 
-[node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("4_3wpr3")]
-position = Vector2(1919, 697)
-NextLevel = &"Level7"
-
 [node name="Checkpoint3" parent="." unique_id=1084205213 instance=ExtResource("2_xc3pu")]
 position = Vector2(552, 712)
 
@@ -41,3 +37,7 @@ position = Vector2(1.1920929e-07, -258)
 scale = Vector2(15.53, 4.98)
 Offset = Vector2(0, 60)
 TargetFocus = 80.0
+
+[node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("4_3wpr3")]
+position = Vector2(1919, 697)
+NextLevel = &"Level7"
