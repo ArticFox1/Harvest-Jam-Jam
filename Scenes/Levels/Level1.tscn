@@ -517,7 +517,7 @@ NewValue = true
 position = Vector2(824, -200)
 
 [node name="PlayerSpawn" parent="." unique_id=837734868 instance=ExtResource("4_pbmxi")]
-position = Vector2(-73, 16)
+position = Vector2(-73, 12)
 
 [node name="LevelExit" parent="." unique_id=924171489 instance=ExtResource("5_cllbu")]
 position = Vector2(1615, -213)

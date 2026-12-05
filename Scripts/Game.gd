@@ -21,6 +21,7 @@ var Levels := {
 	&"Level5": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level5.tscn") as PackedScene,
 	&"Level6": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level6.tscn") as PackedScene,
 	&"Level7": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level7.tscn") as PackedScene,
+	&"Level8": preload("res://Harvest-Jam-Jam/Scenes/Levels/Level8.tscn") as PackedScene,
 	&"LevelEnd": preload("res://Harvest-Jam-Jam/Scenes/Levels/LevelEnd.tscn") as PackedScene,
 }
 
