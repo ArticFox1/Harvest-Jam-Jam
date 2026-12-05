@@ -1,0 +1,48 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://da7vdk23f68e8"]
+
+[ext_resource type="Texture2D" uid="uid://dd75flswisaqc" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0002.png" id="1_1kle6"]
+[ext_resource type="Texture2D" uid="uid://b7e6707sxgpk6" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0003.png" id="2_0jofs"]
+[ext_resource type="Texture2D" uid="uid://71uxsf2ofrhy" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0004.png" id="3_b0sx2"]
+[ext_resource type="Texture2D" uid="uid://c0nsqor25gai8" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0005.png" id="4_uguja"]
+[ext_resource type="Texture2D" uid="uid://dd4moo4olvsti" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0006.png" id="5_ttfj2"]
+[ext_resource type="Texture2D" uid="uid://bvpkvmpee6103" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0007.png" id="6_pyl56"]
+[ext_resource type="Texture2D" uid="uid://bgt61ess8f1ww" path="res://Harvest-Jam-Jam/Assets/Animations/CheckpointFlag/CheckpointFlag_0001.png" id="7_47o0a"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1kle6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0jofs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b0sx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uguja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ttfj2")
+}],
+"loop": 0,
+"name": &"Braking",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_pyl56")
+}],
+"loop": 0,
+"name": &"Broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_47o0a")
+}],
+"loop": 0,
+"name": &"Unbroken",
+"speed": 5.0
+}]

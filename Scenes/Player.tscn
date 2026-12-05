@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bart62vc6fams" path="res://Harvest-Jam-Jam/Scripts/UrMom.gd" id="1_dcn4y"]
 [ext_resource type="SpriteFrames" uid="uid://c87itghqoyelc" path="res://Harvest-Jam-Jam/Assets/PlayerAnimations.tres" id="2_fwuqr"]
+[ext_resource type="AudioStream" uid="uid://gf6mn17afmmk" path="res://Harvest-Jam-Jam/Assets/Sounds/Walking.wav" id="3_fimm5"]
 [ext_resource type="AudioStream" uid="uid://bwwf7oma76nhp" path="res://Harvest-Jam-Jam/Assets/Sounds/Jumping.wav" id="3_sqqjl"]
-[ext_resource type="AudioStream" uid="uid://c1pvg82p6iwvb" path="res://Harvest-Jam-Jam/Assets/Sounds/Walk.wav" id="4_0v0ep"]
 [ext_resource type="AudioStream" uid="uid://cwbqgd11bdrid" path="res://Harvest-Jam-Jam/Assets/Sounds/Landing.wav" id="4_o78uq"]
 [ext_resource type="AudioStream" uid="uid://ds46g68vmt00v" path="res://Harvest-Jam-Jam/Assets/Sounds/Respawn.wav" id="6_kx6um"]
 [ext_resource type="AudioStream" uid="uid://djqhie2g5w5h" path="res://Harvest-Jam-Jam/Assets/Sounds/Death.wav" id="7_g11j0"]
@@ -39,7 +39,7 @@ shape = SubResource("RectangleShape2D_142tq")
 debug_color = Color(0.7, 0, 0, 0.41960785)
 
 [node name="Walk" type="AudioStreamPlayer" parent="PlayerCharacter" unique_id=745004055]
-stream = ExtResource("4_0v0ep")
+stream = ExtResource("3_fimm5")
 volume_db = -10.0
 autoplay = true
 

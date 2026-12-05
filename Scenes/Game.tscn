@@ -17,9 +17,8 @@
 [ext_resource type="Script" uid="uid://p243u3x1wlal" path="res://Harvest-Jam-Jam/Scripts/PlayButton.gd" id="11_qpix3"]
 [ext_resource type="AudioStream" uid="uid://bk2vrunoq3rwl" path="res://Harvest-Jam-Jam/Assets/Sounds/GuiSelect.mp3" id="12_ser7s"]
 [ext_resource type="Script" uid="uid://blop2dq605fmo" path="res://Harvest-Jam-Jam/Scripts/LevelsButton.gd" id="14_m6ds6"]
-[ext_resource type="PackedScene" uid="uid://dd16o0p5d5m3y" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/Checkpoint.tscn" id="16_37fxk"]
-[ext_resource type="PackedScene" uid="uid://cu51xio5l1xyn" path="res://Harvest-Jam-Jam/Scenes/LevelEffects/DeadPlayer.tscn" id="17_brbfo"]
 [ext_resource type="SpriteFrames" uid="uid://c87itghqoyelc" path="res://Harvest-Jam-Jam/Assets/PlayerAnimations.tres" id="18_lq6ha"]
+[ext_resource type="SpriteFrames" uid="uid://da7vdk23f68e8" path="res://Harvest-Jam-Jam/Assets/CheckpointAnimations.tres" id="19_lq6ha"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5283a"]
 texture = ExtResource("11_g8ubw")
@@ -127,6 +126,7 @@ tile_set = ExtResource("9_xqmm8")
 [node name="TileMapLayer" type="TileMapLayer" parent="Camera2D/MainMenu" unique_id=239780950]
 tile_map_data = PackedByteArray("AAD8/wQABAAAAAAAAAD9/wQABAAAAAAAAAD+/wQABAAAAAAAAAD//wQABAAAAAAAAAAAAAQABAAAAAAAAAABAAQABAAAAAAAAAACAAQABAAAAAAAAAADAAUABAABAAMAAAAEAAUABAABAAMAAAAFAAUABAABAAMAAAAGAAUABAABAAMAAAAHAAUABAABAAMAAAACAAUABAAAAAAAAAAJAAIABAAAAAAAAAAJAAMABAAAAAAAAAAJAAQABAAAAAAAAAAJAAUABAAAAAAAAAAIAAUABAABAAMAAAAKAAIABAAAAAAAAAABAAUABAABAAAAAAD8/wUABAABAAAAAAD9/wUABAABAAAAAAD+/wUABAABAAAAAAD//wUABAABAAAAAAAAAAUABAABAAAAAAAKAAMABAABAAAAAAAKAAQABAABAAAAAAAKAAUABAABAAAAAAADAP7/BAAAAAAAAAAEAP7/BAAAAAAAAAADAP//BAAAAAMAADAEAP//BAAAAAMAADD8////BAAAAAAAAAD9////BAAAAAMAAFD7////BAAAAAMAAGD7/wIABAAAAAAAAAD6/wIABAAAAAAAAAD5/wIABAAAAAAAAAD4/wIABAAAAAAAAAD7/wMABAAAAAAAAAD7/wQABAAAAAAAAAD3/wIABAAAAAMAAGD3/wMABAAAAAMAAGD3/wQABAAAAAMAAGD4/wMABAAAAAAAAAD4/wQABAAAAAAAAAD4/wUABAAAAAAAAAD3/wUABAAAAAMAAGD5/wMABAABAAAAAAD5/wQABAABAAAAAAD5/wUABAABAAAAAAD6/wMABAABAAAAAAD6/wQABAABAAAAAAD6/wUABAABAAAAAAD7/wUABAABAAAAAAA=")
 tile_set = SubResource("TileSet_6fw85")
+collision_enabled = false
 
 [node name="TextureRect" type="TextureRect" parent="Camera2D/MainMenu" unique_id=1861440067]
 layout_mode = 0
@@ -168,23 +168,25 @@ script = ExtResource("14_m6ds6")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera2D/MainMenu/Level Select" unique_id=1672338264]
 stream = ExtResource("12_ser7s")
 
-[node name="Checkpoint" parent="Camera2D/MainMenu" unique_id=161412802 instance=ExtResource("16_37fxk")]
-position = Vector2(-104, 24)
-animation = &"Broken"
-
-[node name="DeadPlayer" parent="Camera2D/MainMenu" unique_id=2026784183 instance=ExtResource("17_brbfo")]
-position = Vector2(-87, 16)
-
-[node name="DeadPlayer2" parent="Camera2D/MainMenu" unique_id=899233920 instance=ExtResource("17_brbfo")]
-position = Vector2(40, 0)
-
-[node name="DeadPlayer3" parent="Camera2D/MainMenu" unique_id=2120973185 instance=ExtResource("17_brbfo")]
+[node name="Animator3" type="AnimatedSprite2D" parent="Camera2D/MainMenu" unique_id=1533292413]
 position = Vector2(101, 67)
-
-[node name="Animator2" type="AnimatedSprite2D" parent="Camera2D/MainMenu/DeadPlayer3" unique_id=1107385155]
-position = Vector2(24, -48)
 sprite_frames = ExtResource("18_lq6ha")
 animation = &"Jumping"
+
+[node name="Animator4" type="AnimatedSprite2D" parent="Camera2D/MainMenu" unique_id=477656026]
+position = Vector2(40, 0)
+sprite_frames = ExtResource("18_lq6ha")
+animation = &"Jumping"
+
+[node name="Animator5" type="AnimatedSprite2D" parent="Camera2D/MainMenu" unique_id=969299557]
+position = Vector2(-87, 16)
+sprite_frames = ExtResource("18_lq6ha")
+animation = &"Jumping"
+
+[node name="Checkpoint" type="AnimatedSprite2D" parent="Camera2D/MainMenu" unique_id=1635681420]
+position = Vector2(-104, 24)
+sprite_frames = ExtResource("19_lq6ha")
+animation = &"Broken"
 
 [node name="Fade" type="CanvasModulate" parent="." unique_id=1788724137]
 
